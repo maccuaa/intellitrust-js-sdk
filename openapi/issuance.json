@@ -8,7 +8,7 @@
       "url": "https://www.entrust.com/",
       "email": "support@entrust.com"
     },
-    "version": "5.47"
+    "version": "5.48"
   },
   "servers": [
     {
@@ -8142,7 +8142,9 @@
               "REVOKE_MFP",
               "DELETE_GRIDS",
               "DELETE_TOKENS",
-              "SHARE_SMARTCARDS"
+              "SHARE_SMARTCARDS",
+              "REGISTER_PASSKEYS",
+              "REGISTER_FACE_BIOMETRICS"
             ]
           }
         }
@@ -9675,7 +9677,9 @@
               "REVOKE_MFP",
               "DELETE_GRIDS",
               "DELETE_TOKENS",
-              "SHARE_SMARTCARDS"
+              "SHARE_SMARTCARDS",
+              "REGISTER_PASSKEYS",
+              "REGISTER_FACE_BIOMETRICS"
             ]
           }
         }
@@ -9898,7 +9902,9 @@
               "REVOKE_MFP",
               "DELETE_GRIDS",
               "DELETE_TOKENS",
-              "SHARE_SMARTCARDS"
+              "SHARE_SMARTCARDS",
+              "REGISTER_PASSKEYS",
+              "REGISTER_FACE_BIOMETRICS"
             ]
           }
         }
@@ -10650,7 +10656,9 @@
               "REVOKE_MFP",
               "DELETE_GRIDS",
               "DELETE_TOKENS",
-              "SHARE_SMARTCARDS"
+              "SHARE_SMARTCARDS",
+              "REGISTER_PASSKEYS",
+              "REGISTER_FACE_BIOMETRICS"
             ]
           }
         }
@@ -13122,7 +13130,7 @@
             "example": true
           }
         },
-        "description": "Attributes for the new user."
+        "description": "Parameters passed when creating or modifying a user."
       },
       "UserPasswordDetails": {
         "type": "object",
@@ -13144,7 +13152,6 @@
             "type": "string",
             "description": "The password expiration time.",
             "format": "date-time",
-            "deprecated": true,
             "example": "2019-02-19T13:15:27Z"
           }
         },
