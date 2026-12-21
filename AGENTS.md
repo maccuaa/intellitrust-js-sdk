@@ -86,9 +86,8 @@ Path parameter names match the OpenAPI specification exactly (often lowercase):
 
 - **Runtime**: Bun (JavaScript/TypeScript runtime)
 - **Code Generation**: `oazapfts` v7.0.1 (programmatic API)
-- **Linting**: BiomeCLI tool via `bunx`)
+- **Linting and Formatting**: `bun lint` and `bun fmt`, built into Bun and configured in `bunfig.toml`
 - **Build Tool**: Bun's bundler (`Bun.build` with `dts: true`, for type checking, ESM bundling and type declaration generation)
-- **Linting**: Biome v2.3.4Script with type definitions
 - **Package Manager**: Bun (with workspaces and isolated installs)
 - **HTTP Client**: `@oazapfts/runtime` library
 
@@ -142,7 +141,7 @@ Fetches the latest OpenAPI JSON specs from Entrust IDaaS APIs
    bun run lint:fix
    ```
 
-   Applies Biome code formatting and linting rules
+   Fixes lint problems with `bun lint` and formats the code the way `bun fmt` does, sorting imports
 
 4. **Test**
    ```bash
@@ -172,10 +171,9 @@ Fetches the latest OpenAPI JSON specs from Entrust IDaaS APIs
 
 ## Important Files
 
-- **`biome.json`** - Linting and formatting rules
 - **`package.json`** - Workspace and dependency configuration (includes catalog for shared dependencies)
 - **`tsconfig.json`** - TypeScript configuration
-- **`bunfig.toml`** - Bun runtime configuration
+- **`bunfig.toml`** - Bun configuration: isolated installs, `bun fmt` settings and `bun lint` rules
 - **`bin/generate.ts`** - SDK generation script (orchestrates the build process)
 - **`bin/download.ts`** - OpenAPI spec download script
 - **`bin/clean.ts`** - Directory cleaning utility (preserves specific files)
@@ -331,9 +329,8 @@ packages/[sdk-name]/
 
 ## Version Information
 
-- **Bun**: Latest stable (1.5+, for `dts` in `Bun.build`)
+- **Bun**: Latest stable (1.5+, for `dts` in `Bun.build` and for `bun lint`)
 - **oazapfts**: 7.0.1
-- **Biome**: 2.3.4
 - **@oazapfts/runtime**: 1.2.0+
 
 ## Resources
@@ -343,5 +340,6 @@ packages/[sdk-name]/
 - [Bun Runtime](https://bun.sh/)
 - [Bun Workspaces](https://bun.sh/docs/install/workspaces)
 - [Bun Bundler](https://bun.com/docs/bundler)
-- [Biome Linter](https://biomejs.dev/)
+- [Bun Linter](https://bun.com/docs/lint)
+- [Bun Formatter](https://bun.com/docs/format)
 - [@oazapfts/runtime](https://www.npmjs.com/package/@oazapfts/runtime)

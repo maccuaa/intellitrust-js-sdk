@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- **Bun** >= 1.5 (JavaScript runtime and bundler)
+- **Bun** >= 1.5 (JavaScript runtime, bundler, linter and formatter)
 - **Node.js** >= 22.12.0 (for type checking in some tools)
 - **Git** (for version control)
 
@@ -92,7 +92,7 @@ Checks package.json configuration and TypeScript type exports.
 bun run lint:fix
 ```
 
-Applies consistent code formatting using Biome.
+Fixes lint problems with `bun lint` and formats the code the way `bun fmt` does, sorting imports. `bun run lint` checks both, as CI does.
 
 ### 5. Run Tests
 
@@ -105,10 +105,9 @@ Executes end-to-end tests against the generated SDKs.
 ## Key Files
 
 - **[AGENTS.md](./AGENTS.md)** - Detailed documentation for AI agents and automated systems
-- **[biome.json](./biome.json)** - Linting and formatting configuration
 - **[package.json](./package.json)** - Workspace configuration and dependency catalog
 - **[tsconfig.json](./tsconfig.json)** - TypeScript configuration
-- **[bunfig.toml](./bunfig.toml)** - Bun runtime configuration
+- **[bunfig.toml](./bunfig.toml)** - Bun configuration, including the lint rules and formatting settings
 
 ## Important Notes
 
