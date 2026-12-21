@@ -1,10 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "configMigration": true,
-  "extends": ["config:best-practices", "security:minimumReleaseAgeNpm", ":automergeAll"],
-  "lockFileMaintenance": {
-    "enabled": true,
-    "automerge": true
-  },
-  "osvVulnerabilityAlerts": true
+  "extends": ["github>maccuaa/renovate-config"]
 }
