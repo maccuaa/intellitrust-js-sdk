@@ -1,7 +1,5 @@
 import { join } from "node:path";
 import { $ } from "bun";
-import { build } from "bunup";
-import { exports, unused } from "bunup/plugins";
 import { cleanDirectory } from "./clean";
 import { getAllSdkTypes, getGeneratorOptions, type SdkType } from "./lib";
 
@@ -28,25 +26,25 @@ const generateSdk = async (sdkType: SdkType): Promise<void> => {
     console.log(`   📦 Installing dependencies`);
     await $`bun install --cwd ${output}`.quiet();
 
-    // 4. Build the SDK and generate declarations via bunup
+    // 4. Type-check the SDK, then build it and generate declarations
     console.log(`   🔨 Building SDK`);
 
-    await build(
-      {
-        entry: "index.ts",
-        outDir: "dist",
-        format: "esm",
-        target: "node",
-        sourcemap: true,
-        dts: {
-          entry: ["index.ts"],
-          inferTypes: true,
-        },
-        clean: false,
-        plugins: [exports(), unused()],
-      },
-      output,
-    );
+    const { outputs } = await Bun.build({
+      entrypoints: [join(output, "index.ts")],
+      outdir: join(output, "dist"),
+      format: "esm",
+      target: "node",
+      sourcemap: "inline",
+      packages: "external",
+      dts: true,
+    });
+
+    // dts can also write index.aot.ts for `bun compile`; keep it out of the package
+    for (const file of outputs) {
+      if (file.kind === "aot-source") {
+        await $`rm ${file.path}`.quiet();
+      }
+    }
 
     const duration = ((Date.now() - startTime) / 1000).toFixed(2);
     console.log(`   ✅ Done in ${duration}s`);

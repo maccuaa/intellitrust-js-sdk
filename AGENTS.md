@@ -87,7 +87,7 @@ Path parameter names match the OpenAPI specification exactly (often lowercase):
 - **Runtime**: Bun (JavaScript/TypeScript runtime)
 - **Code Generation**: `oazapfts` v7.0.1 (programmatic API)
 - **Linting**: BiomeCLI tool via `bunx`)
-- **Build Tool**: `bunup` v0.15.14 (for ESM bundling and type declaration generation)
+- **Build Tool**: Bun's bundler (`Bun.build` with `dts: true`, for type checking, ESM bundling and type declaration generation)
 - **Linting**: Biome v2.3.4Script with type definitions
 - **Package Manager**: Bun (with workspaces and isolated installs)
 - **HTTP Client**: `@oazapfts/runtime` library
@@ -101,13 +101,13 @@ The generation process consists of these steps for each SDK package:
 1. **Clean**: Remove all files except `package.json`, `tsconfig.json`, and `README.md` from the SDK directory
 2. **Generate**: Run `bunx oazapfts [spec.json] index.ts --argumentStyle object` to generate TypeScript SDK code
 3. **Install**: Run `bun install --cwd [sdk-dir]` to install dependencies (required for isolated installs)
-4. **Build**: Use `bunup` to:
-   - Bundle TypeScript to ESM format
-   - Generate type declarations with `inferTypes` (uses `tsc` from TypeScript 7, natively fast)
-   - Create sourcemaps
-   - Validate exports with `exports()` plugin
-   - Tree-shake unused code with `unused()` plugin
-5. **Output**: Generates `dist/` directory with `index.js`, `index.d.ts`, and sourcemaps
+4. **Build**: Use `Bun.build` with `dts: true` to:
+   - Type-check the generated code (a type error fails the build)
+   - Bundle TypeScript to ESM format, keeping dependencies external
+   - Generate type declarations (`index.d.ts`)
+   - Inline a source map in `index.js`
+   - Delete the `index.aot.ts` that `dts` can write for `bun compile`, so it isn't published
+5. **Output**: Generates `dist/` directory with `index.js` and `index.d.ts`. The `exports` in each `package.json` are maintained by hand; `bun run validate` checks them
 
 **Key Commands:**
 Runs `bin/generate.ts` which uses `oazapfts` CLI to generate TypeScript SDK code from OpenAPI specs
@@ -210,8 +210,8 @@ Keep the documentation accurate and synchronized with the actual implementation 
    - Cleans SDK directories (preserving `package.json`, `tsconfig.json`, and `README.md`)
    - Runs `oazapfts` CLI via `bunx` with `--argumentStyle object` flag to generate TypeScript code directly to `index.ts`
    - Installs dependencies for each SDK package (required for Bun's isolated installs)
-   - Builds via `bunup` with ESM format, sourcemaps, and type declarations (`inferTypes`)
-   - Uses `bunup` plugins: `exports()` for package.json validation and `unused()` for tree-shaking
+   - Builds via `Bun.build` with ESM format, an inline source map and type declarations (`dts: true`), which type-checks the generated code first
+   - Deletes the `index.aot.ts` that `dts` can write, so it isn't published
 
 4. **Testing** - Test files are in `tests/*.test.ts` (flat structure, no subdirectories). All tests use the functional SDK pattern.
 
@@ -237,7 +237,7 @@ Keep the documentation accurate and synchronized with the actual implementation 
 
    - Run `bun install --cwd packages/[sdk-name]` to ensure dependencies are installed
    - Check `@oazapfts/runtime` version in workspace catalog
-   - Verify TypeScript version compatibility
+   - Verify the Bun version: Bun's type checker checks the SDKs during the build
 
 3. **Validation failures**
 
@@ -253,7 +253,6 @@ Keep the documentation accurate and synchronized with the actual implementation 
 ### Debug Tips
 
 - Use `bunx oazapfts --help` to see available CLI options
-- Check bunup build output for warnings about unused exports
 - Run `bun test` to validate SDK functionality before publishing
 - Use `@arethetypeswrong/cli` to catch type declaration issues early
 
@@ -267,24 +266,20 @@ Keep the documentation accurate and synchronized with the actual implementation 
 
 This project uses Bun's **workspace catalogs** to centralize dependency versions:
 
-- **Catalog dependencies**: `typescript` and `axios` versions are defined once in the root `package.json` catalog
+- **Catalog dependencies**: The `@oazapfts/runtime` version is defined once in the root `package.json` catalog
 - **Usage**: All SDK packages reference catalog versions using `"catalog:"` protocol
 - **Benefits**: Single source of truth for versions, easier updates across all packages
-- **Updating versions**: To update axios or typescript, modify the version in the root `package.json` catalog and run `bun install`
+- **Updating versions**: To update `@oazapfts/runtime`, modify the version in the root `package.json` catalog and run `bun install`
 
 **Example catalog entry:**
-@oazapfts/runtime": "^1.1.0"
-}
-}
 
+```json
+"catalog": {
+  "@oazapfts/runtime": "^1.2.0"
+}
 ```
 
-**Note**: The project uses `@oazapfts/runtime` (not axios) as the HTTP client, which is shared across all SDK packages via the catalog.catalog": {
-    "typescript": "^7.0.2",
-    "axios": "1.12.2"
-  }
-}`oazapfts` CLI up to date
-- Monitor `renovate.json`
+**Note**: The project uses `@oazapfts/runtime` (not axios) as the HTTP client, which is shared across all SDK packages via the catalog.
 
 **Important notes:**
 
@@ -300,7 +295,7 @@ This project uses Bun's **isolated installs** (default since Bun 1.3) which prov
 - **Benefits**: Prevents phantom dependencies, ensures deterministic builds, better workspace isolation
 - **Build Process**: The `bin/generate.ts` script installs dependencies in each SDK package after code generation but before building
 - **Workspace References**: Dev dependencies reference SDK packages using `workspace:*` protocol
-- **Type Checking**: TypeScript compilation happens during the `bunup` build step
+- **Type Checking**: `Bun.build` type-checks each SDK before it writes the type declarations (`dts: true`)
 
 **Important**: Do not switch to hoisted installs unless absolutely necessary. The build process is designed to work with isolated installs.
 
@@ -317,9 +312,8 @@ packages/[sdk-name]/
 ├── index.ts # Generated SDK code (DO NOT EDIT)
 ├── node_modules/ # Isolated dependencies
 └── dist/ # Build output
-├── index.js # ESM bundle
-├── index.d.ts # Type declarations
-└── index.js.map # Source maps
+├── index.js # ESM bundle, with an inline source map
+└── index.d.ts # Type declarations
 
 ```
 
@@ -337,11 +331,9 @@ packages/[sdk-name]/
 
 ## Version Information
 
-- **Bun**: Latest stable (1.3+)
+- **Bun**: Latest stable (1.5+, for `dts` in `Bun.build`)
 - **oazapfts**: 7.0.1
-- **bunup**: 0.15.14
 - **Biome**: 2.3.4
-- **TypeScript**: 7.0.2+
 - **@oazapfts/runtime**: 1.2.0+
 
 ## Resources
@@ -350,7 +342,6 @@ packages/[sdk-name]/
 - [oazapfts Documentation](https://www.npmjs.com/package/oazapfts)
 - [Bun Runtime](https://bun.sh/)
 - [Bun Workspaces](https://bun.sh/docs/install/workspaces)
-- [bunup Build Tool](https://www.npmjs.com/package/bunup)
+- [Bun Bundler](https://bun.com/docs/bundler)
 - [Biome Linter](https://biomejs.dev/)
 - [@oazapfts/runtime](https://www.npmjs.com/package/@oazapfts/runtime)
-```

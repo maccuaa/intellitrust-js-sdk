@@ -39,9 +39,6 @@
   "dependencies": {
     "@oazapfts/runtime": "catalog:"
   },
-  "devDependencies": {
-    "typescript": "catalog:"
-  },
   "engines": {
     "node": ">= 22.12.0"
   }

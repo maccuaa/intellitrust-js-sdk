@@ -11,7 +11,6 @@
       "packages/*"
     ],
     "catalog": {
-      "typescript": "^7.0.2",
       "@oazapfts/runtime": "^1.2.0"
     }
   },
@@ -31,8 +30,6 @@
     "@maccuaa/intellitrust-issuance-sdk": "workspace:*",
     "@types/bun": "1.5.0",
     "oazapfts": "7.5.0",
-    "bunup": "0.16.32",
-    "publint": "0.3.25",
-    "typescript": "catalog:"
+    "publint": "0.3.25"
   }
 }
