@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- **Bun** >= 1.3 (JavaScript runtime)
+- **Bun** >= 1.5 (JavaScript runtime and bundler)
 - **Node.js** >= 22.12.0 (for type checking in some tools)
 - **Git** (for version control)
 
@@ -74,6 +74,7 @@ This will:
 - Clean old generated code
 - Generate TypeScript from OpenAPI specs
 - Install dependencies for each package
+- Type-check the generated code
 - Bundle to ESM format
 - Generate type declarations
 
