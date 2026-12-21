@@ -17,13 +17,12 @@
   "scripts": {
     "build": "bun ./bin/generate",
     "download": "bun ./bin/download",
-    "lint": "biome check ./bin ./tests",
-    "lint:fix": "biome check --write ./bin ./tests",
+    "lint": "bun lint --no-script ./bin ./tests",
+    "lint:fix": "bun lint --no-script --fix ./bin ./tests",
     "test": "bun test",
     "validate": "bun ./bin/validate"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
     "@arethetypeswrong/cli": "0.18.6",
     "@maccuaa/intellitrust-admin-sdk": "workspace:*",
     "@maccuaa/intellitrust-auth-sdk": "workspace:*",
