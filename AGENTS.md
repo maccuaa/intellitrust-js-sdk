@@ -138,7 +138,7 @@ Fetches the latest OpenAPI JSON specs from Entrust IDaaS APIs
 3. **Lint & Format**
 
    ```bash
-   bun run lint:fix
+   bun run fix
    ```
 
    Fixes lint problems with `bun lint` and formats the code the way `bun fmt` does, sorting imports

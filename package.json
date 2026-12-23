@@ -18,9 +18,11 @@
     "build": "bun ./bin/generate",
     "download": "bun ./bin/download",
     "lint": "bun lint --no-script ./bin ./tests",
-    "lint:fix": "bun lint --no-script --fix ./bin ./tests",
+    "format": "bun fmt ./bin ./tests",
     "test": "bun test",
-    "validate": "bun ./bin/validate"
+    "validate": "bun ./bin/validate",
+    "fix": "bun run lint --fix && bun run format",
+    "ci": "bun run lint && bun run build && bun run validate && bun run test"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.6",

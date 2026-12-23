@@ -89,10 +89,10 @@ Checks package.json configuration and TypeScript type exports.
 ### 4. Lint & Format
 
 ```bash
-bun run lint:fix
+bun run fix
 ```
 
-Fixes lint problems with `bun lint` and formats the code the way `bun fmt` does, sorting imports. `bun run lint` checks both, as CI does.
+Fixes lint problems with `bun lint` and formats the code the way `bun fmt` does, sorting imports. `bun run lint` checks both, and `bun run ci` runs everything CI does.
 
 ### 5. Run Tests
 
