@@ -26,8 +26,9 @@ Unofficial JavaScript/TypeScript SDKs for the Entrust Identity as a Service (IDa
 bun run download   # Fetch latest OpenAPI specs
 bun run build      # Generate SDKs from specs
 bun run validate   # Validate package exports
-bun run lint:fix   # Fix lint problems and format code
+bun run fix        # Fix lint problems and format code
 bun test           # Run tests
+bun run ci         # Lint, build, validate and test, as CI does
 ```
 
 ## Publishing
